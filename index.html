@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medi Chart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 12H5V22H19V12H22L12 2Z" fill="#007bff" />
+                    <path d="M11 10H13V13H16V15H13V18H11V15H8V13H11V10Z" fill="white" />
+                </svg>
+                <h1>Medi Chart</h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="qa">Q&A</button>
+                <button class="nav-btn" data-tab="calculators">Calculators</button>
+                <button class="nav-btn" data-tab="schedule">Schedule</button>
+                <button class="nav-btn" data-tab="notes">Notes</button>
+            </nav>
+        </header>
+
+        <main class="content-area">
+            <!-- Q&A Section -->
+            <section id="qa-section" class="tab-content active">
+                <div class="welcome-box">
+                    <h2>Medical Questions & Answers</h2>
+                    <p>Ask a question or search for medical information.</p>
+                </div>
+                <div class="chat-interface">
+                    <div class="messages" id="chat-messages">
+                        <div class="message system">
+                            <p>Hello! How can I assist you with your medical queries today?</p>
+                        </div>
+                    </div>
+                    <div class="input-area">
+                        <input type="text" id="user-input" placeholder="Type your question here...">
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calculators Section -->
+            <section id="calculators-section" class="tab-content">
+                <h2>Clinical Calculators</h2>
+                <div class="calculator-grid">
+                    <!-- BMI Calculator -->
+                    <div class="calc-card">
+                        <h3>BMI Calculator</h3>
+                        <div class="input-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="175">
+                        </div>
+                        <div class="input-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="70">
+                        </div>
+                        <button class="action-btn" onclick="calculateBMI()">Calculate BMI</button>
+                        <div class="result-area" id="bmi-result"></div>
+                    </div>
+
+                    <!-- Creatinine Clearance -->
+                    <div class="calc-card">
+                        <h3>Creatinine Clearance (Cockcroft-Gault)</h3>
+                        <p class="subtitle">Estimate CrCl for dosage adjustment.</p>
+                        <div class="input-group">
+                            <label for="cr-age">Age (years)</label>
+                            <input type="number" id="cr-age" placeholder="45">
+                        </div>
+                        <div class="input-group">
+                            <label for="cr-weight">Weight (kg)</label>
+                            <input type="number" id="cr-weight" placeholder="70">
+                        </div>
+                        <div class="input-group">
+                            <label for="cr-leil">Serum Creatinine (mg/dL)</label>
+                            <input type="number" id="cr-scr" placeholder="1.0" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label>Sex</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="sex" value="male" checked> Male</label>
+                                <label><input type="radio" name="sex" value="female"> Female</label>
+                            </div>
+                        </div>
+                        <button class="action-btn" onclick="calculateCrCl()">Calculate CrCl</button>
+                        <div class="result-area" id="crcl-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule-section" class="tab-content">
+                <div class="schedule-layout">
+                    <aside class="schedule-sidebar">
+                        <h3>Upcoming</h3>
+                        <div class="mini-calendar-placeholder">
+                            <div class="cal-header-row">
+                                <button id="prev-month" class="cal-nav-btn">&lt;</button>
+                                <div class="cal-header">December 2025</div>
+                                <button id="next-month" class="cal-nav-btn">&gt;</button>
+                            </div>
+                            <div class="cal-grid">
+                                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                                <span class="dim">30</span><span
+                                    class="dim">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span
+                                    class="active">12</span><span>13</span>
+                                <span>14</span><span
+                                    class="today">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                            </div>
+                        </div>
+                        <ul class="upcoming-list">
+                            <li>
+                                <span class="time">09:00 AM</span>
+                                <span class="event">Team Round</span>
+                            </li>
+                            <li>
+                                <span class="time">11:30 AM</span>
+                                <span class="event">Patient Consultation</span>
+                            </li>
+                        </ul>
+                    </aside>
+                    <div class="schedule-main">
+                        <div class="schedule-header">
+                            <h2>Daily Schedule</h2>
+                            <button class="add-btn">+ New Event</button>
+                        </div>
+                        <div class="time-slots">
+                            <!-- Events will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section id="notes-section" class="tab-content">
+                <div class="notes-container">
+                    <div class="notes-sidebar">
+                        <h3>My Notes</h3>
+                        <button class="new-note-btn">+ New Note</button>
+                        <ul class="notes-list">
+                            <li class="active">
+                                <div class="note-content">
+                                    <span class="title">Cardiology Rounds</span>
+                                    <span class="date">Dec 15</span>
+                                </div>
+                                <button class="delete-note-btn" title="Delete Note">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path
+                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </li>
+                            <li>
+                                <div class="note-content">
+                                    <span class="title">Patient H. History</span>
+                                    <span class="date">Dec 14</span>
+                                </div>
+                                <button class="delete-note-btn" title="Delete Note">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path
+                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="notes-editor">
+                        <div class="editor-toolbar">
+                            <div class="tool-group">
+                                <button class="tool-btn active" id="tool-pen" title="Pen"><svg width="18" height="18"
+                                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                        <path d="M2 2l7.586 7.586"></path>
+                                        <circle cx="11" cy="11" r="2"></circle>
+                                    </svg></button>
+                                <button class="tool-btn" id="tool-eraser" title="Eraser"><svg width="18" height="18"
+                                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M20 20H7L3 16C2 15 2 13 3 12L13 2L22 11L18 15"></path>
+                                    </svg></button>
+                                <input type="color" id="tool-color" value="#000000">
+                                <input type="range" id="tool-size" min="1" max="10" value="2">
+                            </div>
+                            <div class="tool-group">
+                                <label for="image-upload" class="tool-btn"><svg width="18" height="18" fill="none"
+                                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <path d="M21 15l-5-5L5 21"></path>
+                                    </svg> Image</label>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                                <button class="tool-btn" id="clear-canvas">Clear</button>
+                            </div>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="drawing-canvas"></canvas>
+                        </div>
+                        <textarea class="text-notes" placeholder="Type additional notes here..."></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Event</h2>
+            <div class="input-group">
+                <label for="event-title">Event Title</label>
+                <input type="text" id="event-title" placeholder="e.g. Staff Meeting">
+            </div>
+            <div class="input-group">
+                <label for="event-time">Time</label>
+                <input type="time" id="event-time">
+            </div>
+            <div class="input-group">
+                <label for="event-details">Details (Optional)</label>
+                <input type="text" id="event-details" placeholder="e.g. Room 304">
+            </div>
+            <div class="input-group">
+                <label>Color Tag</label>
+                <div class="color-options">
+                    <div class="color-option selected" data-color="blue"
+                        style="background: #e3f2fd; border: 2px solid #2196f3;"></div>
+                    <div class="color-option" data-color="green"
+                        style="background: #e8f5e9; border: 2px solid #4caf50;"></div>
+                    <div class="color-option" data-color="yellow"
+                        style="background: #fff3cd; border: 2px solid #ffc107;"></div>
+                    <div class="color-option" data-color="red" style="background: #f8d7da; border: 2px solid #dc3545;">
+                    </div>
+                </div>
+            </div>
+            <button id="save-event-btn" class="action-btn">Save Event</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
